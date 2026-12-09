@@ -1,73 +1,41 @@
-# React + TypeScript + Vite
+# Garov Social
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A social network where you can post photos, follow people, like and save posts. Built solo with React, TypeScript and Appwrite.
 
-Currently, two official plugins are available:
+**[Live demo](https://garov-social-app-mvp.vercel.app)** · [Case study in my portfolio](https://artur-yediharov.vercel.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+![Garov Social on desktop and phone](docs/mockup-hero.webp)
 
-## React Compiler
+## Features
+- Sign up and sign in (Appwrite Auth), protected routes
+- Feed with image posts, likes and saved posts
+- Create, edit and delete posts with drag and drop image upload
+- Explore page with debounced search and infinite scroll
+- Profiles with followers and following
+- Responsive layout for phones and desktop
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
+React 19 · TypeScript · Vite · Appwrite (auth, database, storage) · TanStack Query · React Hook Form + Zod · Tailwind CSS · shadcn/ui
 
-## Expanding the ESLint configuration
+## How it is built
+- **Server state in TanStack Query.** Appwrite calls live in `src/lib/appwrite/api.ts` and are wrapped in query and mutation hooks in `src/lib/react-query`, so caching, refetching and cache invalidation after a like or a new post are handled in one place.
+- **Forms validated with Zod.** The same schema checks the form in the browser and types the data.
+- **Auth in a React context.** `AuthContext` loads the session once and guards the routes.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Screenshots
+| Feed | Explore | Profile |
+|---|---|---|
+| ![](docs/02-home-feed-mobile.webp) | ![](docs/03-explore-mobile.webp) | ![](docs/07-profile-mobile.webp) |
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Run it locally
+```bash
+git clone https://github.com/ArturEdigarov/Garov-Social-App.git
+cd Garov-Social-App
+npm install
+cp .env.example .env   # fill in your Appwrite endpoint, project, database, storage and table ids
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## What I would do next
+- Comments and notifications
+- Tests for the query hooks with Vitest
